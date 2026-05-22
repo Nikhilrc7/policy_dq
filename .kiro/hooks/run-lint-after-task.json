@@ -1,0 +1,12 @@
+{
+  "name": "Run Lint After Task",
+  "version": "1.0.0",
+  "description": "Run ruff over src and tests after any spec task completes to keep style and imports clean.",
+  "when": {
+    "type": "postTaskExecution"
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "ruff check src tests"
+  }
+}

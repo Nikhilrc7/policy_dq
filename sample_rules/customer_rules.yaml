@@ -1,0 +1,42 @@
+rules:
+  - id: customer_id_required
+    type: required
+    field: customer_id
+    severity: error
+  - id: customer_id_unique
+    type: unique
+    field: customer_id
+    severity: error
+  - id: email_required
+    type: required
+    field: email
+    severity: error
+  - id: email_format
+    type: regex
+    field: email
+    pattern: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+    severity: error
+  - id: age_is_integer
+    type: type
+    field: age
+    expected: integer
+    severity: error
+  - id: age_range
+    type: range
+    field: age
+    min: 18
+    max: 99
+    severity: warning
+  - id: status_boolean
+    type: type
+    field: status
+    expected: boolean
+    severity: warning
+  - id: end_after_start
+    type: cross_field
+    field: end_date
+    left_field: end_date
+    operator: ">="
+    right_field: start_date
+    severity: error
+    message: "end_date must be on or after start_date."

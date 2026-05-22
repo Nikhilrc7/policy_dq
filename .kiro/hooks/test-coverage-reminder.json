@@ -1,0 +1,13 @@
+{
+  "name": "Test Coverage Reminder",
+  "version": "1.0.0",
+  "description": "When a new Python source file is created under src/, remind the agent to add a corresponding unit or integration test.",
+  "when": {
+    "type": "fileCreated",
+    "patterns": ["src/**/*.py"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A new source file was just created. Check whether a corresponding test exists under tests/unit or tests/integration. If not, add one that covers the core behavior of the new module."
+  }
+}

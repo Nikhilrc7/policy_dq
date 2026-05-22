@@ -1,0 +1,13 @@
+{
+  "name": "Block Dangerous Shell Commands",
+  "version": "1.0.0",
+  "description": "Intercept shell tool calls that contain destructive patterns and ask the agent to confirm before proceeding.",
+  "when": {
+    "type": "preToolUse",
+    "toolTypes": ["shell"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the shell command about to be executed. If it contains destructive patterns such as 'rm -rf', 'git reset --hard', 'git checkout --', or writes outside the project workspace, explain the risk and ask the user for explicit confirmation before proceeding."
+  }
+}

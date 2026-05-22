@@ -1,0 +1,9 @@
+# MCP source identifier — pass this value to --rules to use the simulated MCP-backed rule set.
+# Example:
+#   policy-dq validate sample_data/customers_valid.csv --rules mcp://rules/customer-basic --output-dir reports/mcp
+#   policy-dq validate sample_data/customers_invalid.csv --rules mcp://rules/customer-basic --output-dir reports/mcp_check
+#
+# The simulated MCP source is implemented in src/policy_dq/mcp/simulated.py.
+# It returns 4 rules: customer_id_required, customer_id_unique, email_format, age_range.
+
+mcp://rules/customer-basic
